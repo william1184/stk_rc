@@ -1,0 +1,29 @@
+name: Feature
+
+on:
+  push:
+    branches:
+      - feature*
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: william1184/stk_rc/.github/workflows/python-build-test.yml@main
+    with:
+      environment: 'feature'
+
+  create-pull-request:
+    needs:
+      - ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          base: develop
+          branch: ${{ github.head_ref || github.ref_name }}
+    #      delete-branch: true
