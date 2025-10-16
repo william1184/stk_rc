@@ -4,7 +4,7 @@ Thank you for your interest in contributing to the project! Here are some guidel
 
 ## Requirements
 
-Make sure you have [Poetry](https://python-poetry.org/docs/#installation) installed on your system before getting started.
+Make sure you have [Poetry](https://python-poetry.org/docspo/#installation) installed on your system before getting started.
 
 ## Installing Dependencies
 

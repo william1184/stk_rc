@@ -5,13 +5,13 @@ from unittest.mock import Mock, MagicMock, PropertyMock
 import requests_mock
 from requests_mock import Mocker
 
+from stk_rc.services.stk_execution_service import StkExecutionService
 from stk_rc.exceptions import (
     AuthenticationError,
     IntegrationContractError,
     IntegrationError,
 )
-from services.stk_execution_service import StkExecutionService
-from tests.files.mock_util import read_json_file
+from mock.mock_util import read_json_file
 
 
 class TestStkExecutionService(TestCase):
@@ -43,14 +43,14 @@ class TestStkExecutionService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_with_conversation_id__then_return_execution_id(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
         mock_request.post(
             url="http://localhost:8081/v1/quick-commands/create-execution/quick-command-remote?conversation_id=01HYRHKFPF9PNNJQ91AKRX98PZ",
             status_code=200,
-            json=read_json_file("response/stk_execution_service/success.json"),
+            json=read_json_file(["response", "stk_execution_service", "success.json"]),
         )
         # act
         execution_id = self._service.create(
@@ -63,14 +63,14 @@ class TestStkExecutionService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_without_conversation_id__then_return_execution_id(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
         mock_request.post(
             url="http://localhost:8081/v1/quick-commands/create-execution/quick-command-remote",
             status_code=200,
-            json=read_json_file("response/stk_execution_service/success.json"),
+            json=read_json_file(["response", "stk_execution_service", "success.json"]),
         )
         # act
         execution_id = self._service.create(file_content="content")
@@ -81,7 +81,7 @@ class TestStkExecutionService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_return_400__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -89,7 +89,7 @@ class TestStkExecutionService(TestCase):
         mock_request.post(
             url="http://localhost:8081/v1/quick-commands/create-execution/quick-command-remote",
             status_code=400,
-            json=read_json_file("response/stk_execution_service/error_400.json"),
+            json=read_json_file(["response", "stk_execution_service", "error_400.json"]),
         )
         # act
         with self.assertRaises(IntegrationContractError) as ctx:
@@ -102,7 +102,7 @@ class TestStkExecutionService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_return_401__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -110,7 +110,7 @@ class TestStkExecutionService(TestCase):
         mock_request.post(
             url="http://localhost:8081/v1/quick-commands/create-execution/quick-command-remote",
             status_code=401,
-            json=read_json_file("response/stk_execution_service/error_401.json"),
+            json=read_json_file(["response", "stk_execution_service", "error_401.json"]),
         )
         # act
         with self.assertRaises(AuthenticationError) as ctx:
@@ -120,11 +120,11 @@ class TestStkExecutionService(TestCase):
         self.assertIn(
             "Authentication failure with execution API", ctx.exception.args[0]
         )
-        self._mock_stk_token_service.generate_token.assert_called_once()
+        self.assertEqual(3, self._mock_stk_token_service.generate_token.call_count)
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_return_500__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -143,7 +143,7 @@ class TestStkExecutionService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_token_generation_fails__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.side_effect = IntegrationError(

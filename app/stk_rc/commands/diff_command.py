@@ -114,7 +114,7 @@ def in_diff(
         return EXIT_SUCCESS
     except BadParameter:
         raise
-    except InvalidGitRepositoryError:
+    except InvalidGitRepositoryError as e:
         raise BadParameter(
             message="Current repository is not a git repository!",
             param_hint="directory",

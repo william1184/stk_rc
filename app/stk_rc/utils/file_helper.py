@@ -13,10 +13,18 @@ def find_all_files(
 ) -> List[Dict]:
     try:
         files = []
+        current_dir = None
 
         for dirpath, dirnames, filenames in os.walk(directory):
+            print(dirpath)
+            print(dirnames)
+            print(filenames)
+            if '\\' in dirpath:
+                current_dir = dirpath[dirpath.rindex('\\'):]
 
-            current_dir = dirpath[dirpath.rindex('/'):]
+            if '/' in dirpath:
+                current_dir = dirpath[dirpath.rindex('/'):]
+
             is_directory_ignored = False
             for ignored_dir in ignored_directories:
                 if ignored_dir in current_dir:
@@ -106,5 +114,5 @@ __all__ = [
     "find_all_files",
     "read_file",
     "create_directory",
-    "merge_tmp_files",
+    "merge_tmp_files"
 ]

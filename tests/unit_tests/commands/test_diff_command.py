@@ -22,7 +22,7 @@ class TestDiffCommand(TestCase):
         self._mock_find_all_changed_code = patch(
             "stk_rc.utils.git_helper.find_all_changed_code"
         ).start()
-        from commands import diff_command
+        from stk_rc.commands import diff_command
 
         self._command = diff_command.in_diff
         self._runner = CliRunner()
@@ -41,8 +41,10 @@ class TestDiffCommand(TestCase):
         del self._runner
         del self._mock_find_all_changed_code
 
-        if "commands" in sys.modules:
-            del sys.modules["commands"]
+        to_del = []
+        for module in sys.modules:
+            if "stk_rc" in module:
+                to_del.append(module)
 
     def test_in_diff_with_changes(self):
         self._mock_find_all_changed_code.return_value = [

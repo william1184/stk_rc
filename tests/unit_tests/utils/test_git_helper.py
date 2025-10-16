@@ -119,7 +119,7 @@ class TestGitHelper(unittest.TestCase):
         # Set up the mock for the git diff command
         mock_repo().git.diff.return_value = (
             "diff --git a/file1.py b/file1.py\n"
-            "index 83db48f..e312f45 100644\n"
+            "index 83db48fstk_rc.e312f45 100644\n"
             "--- a/file1.py\n"
             "+++ b/file1.py\n"
             "@@ -1,4 +1,4 @@\n"
@@ -133,7 +133,7 @@ class TestGitHelper(unittest.TestCase):
             file_diffs,
             {
                 "file1.py": (
-                    "index 83db48f..e312f45 100644\n"
+                    "index 83db48fstk_rc.e312f45 100644\n"
                     "--- a/file1.py\n"
                     "+++ b/file1.py\n"
                     "@@ -1,4 +1,4 @@\n"
@@ -152,14 +152,14 @@ class TestGitHelper(unittest.TestCase):
             "file1.py\nfile2.py\n",
             (
                 "diff --git a/file1.py b/file1.py\n"
-                "index 83db48f..e312f45 100644\n"
+                "index 83db48fstk_rc.e312f45 100644\n"
                 "--- a/file1.py\n"
                 "+++ b/file1.py\n"
                 "@@ -1,4 +1,4 @@\n"
                 '-print("Hello world")\n'
                 '+print("Hello, world!")\n'
                 "diff --git a/file2.py b/file2.py\n"
-                "index 83db48f..e312f45 100644\n"
+                "index 83db48fstk_rc.e312f45 100644\n"
                 "--- a/file2.py\n"
                 "+++ b/file2.py\n"
                 "@@ -1,4 +1,4 @@\n"
@@ -177,7 +177,7 @@ class TestGitHelper(unittest.TestCase):
             changed_code,
             [
                 {
-                    "content": "index 83db48f..e312f45 100644\n"
+                    "content": "index 83db48fstk_rc.e312f45 100644\n"
                     "--- a/file1.py\n"
                     "+++ b/file1.py\n"
                     "@@ -1,4 +1,4 @@\n"
@@ -186,7 +186,7 @@ class TestGitHelper(unittest.TestCase):
                     "name": "file1.py",
                 },
                 {
-                    "content": "index 83db48f..e312f45 100644\n"
+                    "content": "index 83db48fstk_rc.e312f45 100644\n"
                     "--- a/file2.py\n"
                     "+++ b/file2.py\n"
                     "@@ -1,4 +1,4 @@\n"

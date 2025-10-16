@@ -5,6 +5,7 @@ from unittest.mock import Mock, PropertyMock
 import requests_mock
 from requests_mock import Mocker
 
+from stk_rc.services.stk_callback_service import StkCallbackService
 from stk_rc.exceptions import (
     IntegrationContractError,
     AuthenticationError,
@@ -12,8 +13,7 @@ from stk_rc.exceptions import (
     IntegrationError,
     StkFailStateError,
 )
-from services.stk_callback_service import StkCallbackService
-from tests.files.mock_util import read_json_file
+from mock.mock_util import read_json_file
 
 
 class TestStkCallbackService(TestCase):
@@ -44,7 +44,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled__then_return_response(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -53,14 +53,14 @@ class TestStkCallbackService(TestCase):
             "http://localhost:8081/v1/quick-commands/callback/02HYRHKFPFAZK1FFF8HVKWYEDQ",
             [
                 {
-                    "json": read_json_file(
-                        "response/stk_callback_service/success_running.json"
+                    "json": read_json_file([
+                        "response", "stk_callback_service", "success_running.json"],
                     ),
                     "status_code": 200,
                 },
                 {
-                    "json": read_json_file(
-                        "response/stk_callback_service/success_complete.json"
+                    "json": read_json_file([
+                        "response", "stk_callback_service", "success_complete.json"],
                     ),
                     "status_code": 200,
                 },
@@ -75,8 +75,8 @@ class TestStkCallbackService(TestCase):
                 "conversation_id": "01HYRHKFPF9PNNJQ91AKRX98PZ",
                 "execution_id": "02HYRHKFPFAZK1FFF8HVKWYEDQ",
                 "review": "Points found:\\n'\n"
-                "           'I am not able to perform the code review of this "
-                "file. ",
+                          "           'I am not able to perform the code review of this "
+                          "file. ",
             },
             response,
         )
@@ -84,7 +84,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_hits_max_number_of_retries__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -95,8 +95,7 @@ class TestStkCallbackService(TestCase):
             "http://localhost:8081/v1/quick-commands/callback/02HYRHKFPFAZK1FFF8HVKWYEDQ",
             [
                 {
-                    "json": read_json_file(
-                        "response/stk_callback_service/success_running.json"
+                    "json": read_json_file(["response", "stk_callback_service", "success_running.json"],
                     ),
                     "status_code": 200,
                 }
@@ -112,7 +111,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_return_execution_fail__then_return_response(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -120,8 +119,8 @@ class TestStkCallbackService(TestCase):
         mock_request.get(
             url="http://localhost:8081/v1/quick-commands/callback/02HYRHKFPFAZK1FFF8HVKWYEDQ",
             status_code=200,
-            json=read_json_file(
-                "response/stk_callback_service/success_execution_fail.json"
+            json=read_json_file([
+                "response", "stk_callback_service", "success_execution_fail.json"],
             ),
         )
         # act
@@ -134,7 +133,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_with_conversation_id_and_returns_400__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -153,7 +152,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_401__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -170,11 +169,11 @@ class TestStkCallbackService(TestCase):
         self.assertIn(
             "Authentication failure with STK AI result API", ctx.exception.args[0]
         )
-        self._mock_stk_token_service.generate_token.assert_called_once()
+        self.assertEqual(3, self._mock_stk_token_service.generate_token.call_count)
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_403__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"
@@ -195,7 +194,7 @@ class TestStkCallbackService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_500__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         self._mock_stk_token_service.generate_token.return_value = "bearer token"

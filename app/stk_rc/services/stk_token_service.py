@@ -106,6 +106,9 @@ class StkTokenService:
         finally:
             logger.debug("STK_TOKEN_SERVICE__END")
 
+    def invalidate_token(self):
+        self._expires_in = 0
+
     def is_token_expired(self):
         return self._expires_in < datetime.now()
 

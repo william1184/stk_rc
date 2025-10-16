@@ -29,5 +29,5 @@ def clean_env_and_modules():
 
     # # Remove new modules loaded during the test
     for module in list(sys.modules.keys()):
-        if "stk_rc" in module or module not in original_modules:
+        if "app.stk_rc." in module or module not in original_modules:
             del sys.modules[module]

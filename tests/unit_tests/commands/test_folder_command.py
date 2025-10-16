@@ -4,8 +4,7 @@ from unittest import TestCase
 from unittest.mock import MagicMock, patch, Mock, call
 
 from click.testing import CliRunner
-
-from tests.unit_tests.commands.test_file_command import EXECUTION_ID, CONVERSATION_ID
+from unit_tests.commands.test_file_command import EXECUTION_ID, CONVERSATION_ID
 
 FOLDER_NAME = "my_folder"
 FILE_NAME = "main.txt"
@@ -24,7 +23,7 @@ class TestFolderCommand(TestCase):
             "stk_rc.utils.file_helper.find_all_files"
         ).start()
 
-        from commands import folder_command
+        from stk_rc.commands import folder_command
 
         self._command = folder_command.in_folder
         self._runner = CliRunner()
@@ -81,6 +80,276 @@ class TestFolderCommand(TestCase):
 
         self._mock_find_all_files.assert_called_once_with(
             directory="my_folder",
+            extension=".py",
+            ignored_directories={
+                "venv",
+                ".git",
+                "__pycache__",
+                "pytest_cache",
+                "tests",
+            },
+            ignored_files={"__init__.py", "manage.py", "setup.py"},
+        )
+        self._ctx["stk_execution_service"].create.assert_called_with(
+            file_content="file content", conversation_id=""
+        )
+        self._ctx["stk_callback_service"].find.assert_called_with(
+            execution_id="02HYRHKFPFAZK1FFF8HVKWYEDQ"
+        )
+
+        self.assertEqual(result.exit_code, 0)
+
+    def test__when__folder_name_with_dot_and_backslash__then___folder_exist_and_has_one_file(self):
+        folder_name = ".\\" + FOLDER_NAME
+        file_path = os.path.join(folder_name, FILE_NAME)
+
+        self._mock_find_all_files.return_value = [
+            {
+                "name": file_path,
+                "content": "file content",
+            }
+        ]
+
+        self._ctx["stk_execution_service"].create.return_value = EXECUTION_ID
+
+        self._ctx["stk_callback_service"].find.return_value = {
+            "execution_id": EXECUTION_ID,
+            "conversation_id": CONVERSATION_ID,
+            "review": "review da LLM",
+        }
+
+        with self._runner.isolated_filesystem():
+            # Create a folder
+            os.makedirs(folder_name)
+
+            # Create a file inside the folder
+
+            with open(file_path, "w") as f:
+                f.write("Hello World!")
+
+            result = self._runner.invoke(
+                self._command,
+                [folder_name],
+                obj=self._ctx,
+            )
+
+        self._mock_find_all_files.assert_called_once_with(
+            directory=folder_name,
+            extension=".py",
+            ignored_directories={
+                "venv",
+                ".git",
+                "__pycache__",
+                "pytest_cache",
+                "tests",
+            },
+            ignored_files={"__init__.py", "manage.py", "setup.py"},
+        )
+        self._ctx["stk_execution_service"].create.assert_called_with(
+            file_content="file content", conversation_id=""
+        )
+        self._ctx["stk_callback_service"].find.assert_called_with(
+            execution_id="02HYRHKFPFAZK1FFF8HVKWYEDQ"
+        )
+
+        self.assertEqual(result.exit_code, 0)
+    def test__when__folder_name_with_backslash__then___folder_exist_and_has_one_file(self):
+        folder_name = "\\" + FOLDER_NAME
+        file_path = os.path.join(folder_name, FILE_NAME)
+
+        self._mock_find_all_files.return_value = [
+            {
+                "name": file_path,
+                "content": "file content",
+            }
+        ]
+
+        self._ctx["stk_execution_service"].create.return_value = EXECUTION_ID
+
+        self._ctx["stk_callback_service"].find.return_value = {
+            "execution_id": EXECUTION_ID,
+            "conversation_id": CONVERSATION_ID,
+            "review": "review da LLM",
+        }
+
+        with self._runner.isolated_filesystem():
+            # Create a folder
+            os.makedirs(FOLDER_NAME)
+
+            # Create a file inside the folder
+
+            with open(file_path, "w") as f:
+                f.write("Hello World!")
+
+            result = self._runner.invoke(
+                self._command,
+                [folder_name],
+                obj=self._ctx,
+            )
+
+        self._mock_find_all_files.assert_called_once_with(
+            directory=folder_name,
+            extension=".py",
+            ignored_directories={
+                "venv",
+                ".git",
+                "__pycache__",
+                "pytest_cache",
+                "tests",
+            },
+            ignored_files={"__init__.py", "manage.py", "setup.py"},
+        )
+        self._ctx["stk_execution_service"].create.assert_called_with(
+            file_content="file content", conversation_id=""
+        )
+        self._ctx["stk_callback_service"].find.assert_called_with(
+            execution_id="02HYRHKFPFAZK1FFF8HVKWYEDQ"
+        )
+
+        self.assertEqual(result.exit_code, 0)
+
+    def test__when__folder_name_with_dot_and_slash__then___folder_exist_and_has_one_file(self):
+        folder_name = "./" + FOLDER_NAME
+        file_path = os.path.join(folder_name, FILE_NAME)
+
+        self._mock_find_all_files.return_value = [
+            {
+                "name": file_path,
+                "content": "file content",
+            }
+        ]
+
+        self._ctx["stk_execution_service"].create.return_value = EXECUTION_ID
+
+        self._ctx["stk_callback_service"].find.return_value = {
+            "execution_id": EXECUTION_ID,
+            "conversation_id": CONVERSATION_ID,
+            "review": "review da LLM",
+        }
+
+        with self._runner.isolated_filesystem():
+            # Create a folder
+            os.makedirs(FOLDER_NAME)
+
+            # Create a file inside the folder
+
+            with open(file_path, "w") as f:
+                f.write("Hello World!")
+
+            result = self._runner.invoke(
+                self._command,
+                [folder_name],
+                obj=self._ctx,
+            )
+
+        self._mock_find_all_files.assert_called_once_with(
+            directory="./my_folder",
+            extension=".py",
+            ignored_directories={
+                "venv",
+                ".git",
+                "__pycache__",
+                "pytest_cache",
+                "tests",
+            },
+            ignored_files={"__init__.py", "manage.py", "setup.py"},
+        )
+        self._ctx["stk_execution_service"].create.assert_called_with(
+            file_content="file content", conversation_id=""
+        )
+        self._ctx["stk_callback_service"].find.assert_called_with(
+            execution_id="02HYRHKFPFAZK1FFF8HVKWYEDQ"
+        )
+
+        self.assertEqual(result.exit_code, 0)
+    def test__when__folder_name_with_slash__then___folder_exist_and_has_one_file(self):
+        folder_name = "/" + FOLDER_NAME
+        file_path = os.path.join(folder_name, FILE_NAME)
+
+        self._mock_find_all_files.return_value = [
+            {
+                "name": file_path,
+                "content": "file content",
+            }
+        ]
+
+        self._ctx["stk_execution_service"].create.return_value = EXECUTION_ID
+
+        self._ctx["stk_callback_service"].find.return_value = {
+            "execution_id": EXECUTION_ID,
+            "conversation_id": CONVERSATION_ID,
+            "review": "review da LLM",
+        }
+
+        with self._runner.isolated_filesystem():
+            # Create a folder
+            os.makedirs(FOLDER_NAME)
+
+            # Create a file inside the folder
+
+            with open(file_path, "w") as f:
+                f.write("Hello World!")
+
+            result = self._runner.invoke(
+                self._command,
+                [folder_name],
+                obj=self._ctx,
+            )
+
+        self._mock_find_all_files.assert_called_once_with(
+            directory=folder_name,
+            extension=".py",
+            ignored_directories={
+                "venv",
+                ".git",
+                "__pycache__",
+                "pytest_cache",
+                "tests",
+            },
+            ignored_files={"__init__.py", "manage.py", "setup.py"},
+        )
+        self._ctx["stk_execution_service"].create.assert_called_with(
+            file_content="file content", conversation_id=""
+        )
+        self._ctx["stk_callback_service"].find.assert_called_with(
+            execution_id="02HYRHKFPFAZK1FFF8HVKWYEDQ"
+        )
+
+        self.assertEqual(result.exit_code, 0)
+
+    def test__when__folder_name_empty__then___folder_exist_and_has_one_file(self):
+        folder_name = ""
+        file_path = os.path.join(folder_name, FILE_NAME)
+
+        self._mock_find_all_files.return_value = [
+            {
+                "name": file_path,
+                "content": "file content",
+            }
+        ]
+
+        self._ctx["stk_execution_service"].create.return_value = EXECUTION_ID
+
+        self._ctx["stk_callback_service"].find.return_value = {
+            "execution_id": EXECUTION_ID,
+            "conversation_id": CONVERSATION_ID,
+            "review": "review da LLM",
+        }
+
+        with self._runner.isolated_filesystem():
+            # Create a file inside the folder
+
+            with open(file_path, "w") as f:
+                f.write("Hello World!")
+
+            result = self._runner.invoke(
+                self._command,
+                [],
+                obj=self._ctx,
+            )
+
+        self._mock_find_all_files.assert_called_once_with(
+            directory=".",
             extension=".py",
             ignored_directories={
                 "venv",

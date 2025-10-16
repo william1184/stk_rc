@@ -6,14 +6,13 @@ from unittest.mock import Mock, PropertyMock
 import requests_mock
 from requests_mock import Mocker
 
+from stk_rc.services.stk_token_service import StkTokenService
 from stk_rc.exceptions import (
     AuthenticationError,
     IntegrationContractError,
     IntegrationError,
 )
-from tests.files.mock_util import read_json_file
-
-from services.stk_token_service import StkTokenService
+from mock.mock_util import read_json_file
 
 
 class TestStkTokenService(TestCase):
@@ -38,13 +37,13 @@ class TestStkTokenService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled__then_return_token(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(
             url="http://localhost:8080/realm_value/oidc/oauth/token",
             status_code=200,
-            json=read_json_file("response/stk_token_service/success.json"),
+            json=read_json_file(["response", "stk_token_service", "success.json"]),
         )
         # act
         token = self._service.generate_token()
@@ -54,20 +53,18 @@ class TestStkTokenService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_should_reuse_token__then_return_token(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(
             "http://localhost:8080/realm_value/oidc/oauth/token",
             [
                 {
-                    "json": read_json_file("response/stk_token_service/success.json"),
+                    "json": read_json_file(["response", "stk_token_service", "success.json"]),
                     "status_code": 200,
                 },
                 {
-                    "json": read_json_file(
-                        "response/stk_token_service/success_expired.json"
-                    ),
+                    "json": read_json_file(["response", "stk_token_service", "success_expired.json"]),
                     "status_code": 200,
                 },
             ],
@@ -84,20 +81,18 @@ class TestStkTokenService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_token_expires_should_a_new_token__then_return_token(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(
             "http://localhost:8080/realm_value/oidc/oauth/token",
             [
                 {
-                    "json": read_json_file(
-                        "response/stk_token_service/success_expired.json"
-                    ),
+                    "json": read_json_file(["response", "stk_token_service", "success_expired.json"]),
                     "status_code": 200,
                 },
                 {
-                    "json": read_json_file("response/stk_token_service/success.json"),
+                    "json": read_json_file(["response", "stk_token_service", "success.json"]),
                     "status_code": 200,
                 },
             ],
@@ -114,13 +109,13 @@ class TestStkTokenService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_400__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(
             url="http://localhost:8080/realm_value/oidc/oauth/token",
             status_code=400,
-            json=read_json_file("response/stk_token_service/error_400.json"),
+            json=read_json_file(["response", "stk_token_service", "error_400.json"]),
         )
         # act
         with self.assertRaises(IntegrationContractError) as ctx:
@@ -132,13 +127,13 @@ class TestStkTokenService(TestCase):
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_401__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(
             url="http://localhost:8080/realm_value/oidc/oauth/token",
             status_code=401,
-            json=read_json_file("response/stk_token_service/error_401.json"),
+            json=read_json_file(["response", "stk_token_service", "error_401.json"]),
         )
         # act
         with self.assertRaises(AuthenticationError) as ctx:
@@ -150,11 +145,11 @@ class TestStkTokenService(TestCase):
             ctx.exception.args[0],
         )
 
-        self.assertEqual(1, mock_request.call_count)
+        self.assertEqual(3, mock_request.call_count)
 
     @requests_mock.Mocker()
     def test__when_required_fields_filled_and_returns_500__then_return_error(
-        self, mock_request: Mocker
+            self, mock_request: Mocker
     ):
         # arrange
         mock_request.post(

@@ -23,7 +23,7 @@ class TestFileCommand(TestCase):
             del sys.modules["click.Path"]
         self._mock_read_file = patch("stk_rc.utils.file_helper.read_file").start()
 
-        from commands import file_command
+        from stk_rc.commands import file_command
 
         self._command = file_command.in_file
         self._runner = CliRunner()

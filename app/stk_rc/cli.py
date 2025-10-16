@@ -157,21 +157,21 @@ def common_auth_stk_options(function):
 )
 @pass_context
 def cli(
-    ctx,
-    quick_command_id,
-    client_id,
-    client_secret,
-    host_stk_ai,
-    host_token_stk_ai,
-    realm,
-    retry_max_attempts,
-    retry_timeout,
-    http_proxy,
-    https_proxy,
-    debug,
-    create_report,
-    report_filename,
-    report_directory,
+        ctx,
+        quick_command_id,
+        client_id,
+        client_secret,
+        host_stk_ai,
+        host_token_stk_ai,
+        realm,
+        retry_max_attempts,
+        retry_timeout,
+        http_proxy,
+        https_proxy,
+        debug,
+        create_report,
+        report_filename,
+        report_directory,
 ) -> Any:
     from stk_rc.services.stk_token_service import StkTokenService
     from stk_rc.services.stk_execution_service import StkExecutionService
@@ -187,7 +187,7 @@ def cli(
     click.echo(f"Realm: {realm}")
 
     logger.debug(
-        "Loading config...",
+        "Loading config ...",
         extra={
             "properties": {
                 "client_id",

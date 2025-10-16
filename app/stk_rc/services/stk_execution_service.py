@@ -2,13 +2,12 @@ import logging
 
 import requests
 from retrying import retry
-
 from stk_rc.config import EnvConfig
 from stk_rc.exceptions import (
     retry_if_integration_error,
     IntegrationContractError,
     AuthenticationError,
-    IntegrationError,
+    IntegrationError, ManyRequestsError,
 )
 from stk_rc.services.stk_token_service import StkTokenService
 from stk_rc.utils.constants import APPLICATION_NAME
@@ -79,8 +78,15 @@ class StkExecutionService:
                 )
 
             if e.response.status_code == 401:
+                self._stk_token_service.invalidate_token()
+
                 raise AuthenticationError(
                     f"Authentication failure with execution API: {response.text}"
+                )
+
+            if e.response.status_code == 429:
+                raise ManyRequestsError(
+                    f"Too Many Requests on API: {response.text}"
                 )
 
             if e.response.status_code >= 500:

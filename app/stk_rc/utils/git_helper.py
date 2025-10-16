@@ -4,12 +4,12 @@ import git
 
 
 def get_changed_files(
-    repository: git.Repo,
-    base: str,
-    compare: str,
-    extension: str,
-    ignored_directories: Set,
-    ignored_files: Set,
+        repository: git.Repo,
+        base: str,
+        compare: str,
+        extension: str,
+        ignored_directories: Set,
+        ignored_files: Set,
 ):
     """
     Returns a list of files that have changed between two branches.
@@ -53,12 +53,12 @@ def get_file_diffs(repository: git.Repo, base: str, compare: str):
 
 
 def find_all_changed_code(
-    repository_path: str,
-    base: str,
-    compare: str,
-    extension: str,
-    ignored_directories: Set,
-    ignored_files: Set,
+        repository_path: str,
+        base: str,
+        compare: str,
+        extension: str,
+        ignored_directories: Set,
+        ignored_files: Set,
 ) -> List[Dict]:
     """
     Returns a dictionary with the files that changed and the altered code.

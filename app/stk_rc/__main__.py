@@ -3,9 +3,9 @@ import sys
 from stk_rc.cli import cli
 
 
-def stk_rc():
-    return cli(obj={})
+def main():
+    sys.exit(cli(obj={}))
 
 
 if __name__ == "__main__":
-    sys.exit(stk_rc())
+    main()

@@ -4,8 +4,8 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
 name = "stk_rc"
-version = "0.0.1"
-description = "Stackspot AI Remote Command offers capabilities such as code review generation, documentation creation, and much more. Working within agents created on the plataform"
+version = "0.0.31"
+description = "Stackspot AI Remote Command offers capabilities such as code review generation, documentation creation, and much more, working within commands created on the plataform"
 authors = ["Frank William <williamsp1184@gmail.com>"]
 maintainers = ["Frank William <williamsp1184@gmail.com>"]
 license = "MIT"
@@ -13,13 +13,20 @@ readme = "README.md"
 homepage = "https://github.com/william1184/stk-rc"
 classifiers = [
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.9",
     "Operating System :: OS Independent"
 ]
-packages = [{ include = "stk_rc", from = "app" }]
+packages = [
+    { include = "./stk_rc", from = "./app" },
+]
 
+[tool.poetry.scripts]
+stk_rc = "stk_rc.__main__:main"
 
 [tool.poetry.dependencies]
-python = "^3.12"
+python = "^3.9"
 requests = "2.32.3"
 gitpython = "3.1.43"
 click = "8.1.7"
@@ -33,18 +40,14 @@ pytest-randomly = "3.16.0"
 pytest-cov = "6.0.0"
 flask = "^3.1.1"
 
-[tool.poetry.scripts]
-stk_rc = "stk_rc.__main__:main"
-
 #[tool.poetry.extras]
 # Extras can be specified here if needed
-
 
 [tool.pytest.ini_options]
 minversion = "8.2.1"
 #addopts = "-ra -q"
 pythonpath = [
-    "app/stk_rc"
+    "app"
 ]
 testpaths = [
     "./tests/unit_tests"

@@ -1,7 +1,7 @@
 import unittest
 from unittest import TestCase
 
-from config import EnvConfig
+from stk_rc.config import EnvConfig
 
 
 class TestEnvConfig(TestCase):

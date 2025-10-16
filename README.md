@@ -46,7 +46,7 @@ pip install stk_rc
 ### Usage
 You can use the CLI tool by running the cli.py script. The general command structure is:
 ```bash
-stk_rc [OPTIONS] COMMAND [ARGS]...
+stk_rc [OPTIONS] COMMAND [ARGS]app.stk_rc..
 ```
 
 ### Global Options

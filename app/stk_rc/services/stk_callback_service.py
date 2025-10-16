@@ -10,7 +10,7 @@ from stk_rc.exceptions import (
     AuthenticationError,
     IntegrationError,
     ServicePermissionError,
-    StkFailStateError,
+    StkFailStateError, ManyRequestsError,
 )
 from stk_rc.config import EnvConfig
 from stk_rc.services.stk_token_service import StkTokenService
@@ -90,6 +90,8 @@ class StkCallbackService:
                 ) from e
 
             if e.response.status_code == 401:
+                self._stk_token_service.invalidate_token()
+
                 raise AuthenticationError(
                     f"Authentication failure with STK AI result API: {response.text}"
                 ) from e
@@ -98,6 +100,11 @@ class StkCallbackService:
                 raise ServicePermissionError(
                     f"Permission failure with STK AI result API: {response.text}"
                 ) from e
+
+            if e.response.status_code == 429:
+                raise ManyRequestsError(
+                    f"Too Many Requests on API: {response.text}"
+                )
 
             if e.response.status_code >= 500:
                 raise IntegrationError(
